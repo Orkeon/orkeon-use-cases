@@ -46,8 +46,13 @@ These are one-time owner actions, and none can be created from the repository:
   `github-pages` environment to deploy to. The site is published on a `v*` tag only.
 - **Settings → Environments → `github-pages` → Deployment branches and tags: add the tag rule `v*`.**
   By default the environment accepts the default branch alone, and refuses the tag that publishes.
-- **The `main` ruleset**, with the required checks listed above.
-- **The `CODEOWNERS` handle confirmed**, as that file asks.
+- **The `main` ruleset**: a pull request, a linear history, the required checks listed above, no
+  deletion and no forced push. Nobody bypasses it.
+- **The `release tags v*` ruleset**: a `v*` tag is never moved or deleted, since it publishes the site.
+- **The dependency graph enabled.** `dependency-review` answers `Forbidden` without it, and a required
+  check that cannot pass blocks every pull request.
+- **Secret scanning and push protection enabled.** `gitleaks` runs once a push is public; push
+  protection refuses a secret it recognises before that.
 - **Private vulnerability reporting enabled.** `SECURITY.md` sends reporters to the Security tab,
   and `ISSUE_TEMPLATE/config.yml` links to the same place; with the feature off, both lead nowhere.
 
