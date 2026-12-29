@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "mounts": [
+    {
+      "root": "/sales",
+      "access": "ro",
+      "role": "inputs",
+      "default": "./sales",
+      "description": "The sales and the clients of the sales department"
+    },
+    {
+      "root": "/hr",
+      "access": "ro",
+      "role": "inputs",
+      "default": "./hr",
+      "description": "The staff records: headcount, leave, contracts"
+    },
+    {
+      "root": "/inbox",
+      "access": "rw",
+      "role": "inputs",
+      "default": "./inbox",
+      "description": "What the employee drops off: message.txt and its attachments"
+    },
+    {
+      "root": "/deliverables",
+      "access": "rw",
+      "role": "deliverables",
+      "default": "./deliverables",
+      "description": "The file that the assistant produces and hands back to the employee"
+    },
+    {
+      "root": "/journal",
+      "access": "rw",
+      "role": "state",
+      "default": "./journal",
+      "description": "The trace of what the assistant answered"
+    }
+  ]
+}

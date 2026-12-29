@@ -1,0 +1,102 @@
+# Documentation site (docfx) — builds the site from `docfx.json` and publishes it
+# to GitHub Pages.
+#
+# NO HTML IS COMMITTED. The model repository this one follows tracks zero `.html`
+# files, and so does this one: the built site exists only as the Pages artefact of
+# this workflow, and `_site/` is never staged. The repository's prose stays in
+# Markdown.
+#
+# Two triggers, two jobs:
+#   - every push to `main` and every pull request touching the prose VALIDATES the
+#     build. `--warningsAsErrors` turns a broken link, a broken xref or a bad TOC
+#     entry into a red job, on the pull request, instead of a silent hole on the
+#     published site.
+#   - a `v*` tag PUBLISHES `_site` to GitHub Pages, so the site always documents a
+#     released version.
+#
+# Owner action, once: Settings -> Pages -> Source: GitHub Actions. Without it the
+# `deploy` job has no `github-pages` environment to deploy to.
+#
+# This repository's `docfx.json` is Markdown only. The model's configuration
+# compiles an API reference from 35 Release assemblies; this repository has no
+# assembly to compile, so there is no `dotnet restore`, no `dotnet build` and no
+# `docfx metadata` step here — only `docfx build`.
+name: Docs site
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+    paths:
+      - 'docs/**'
+      - 'docfx.json'
+      - 'toc.yml'
+      - '*.md'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'docs/**'
+      - 'docfx.json'
+      - 'toc.yml'
+      - '*.md'
+      - '.github/workflows/docs.yml'
+permissions:
+  contents: read
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # docfx is a .NET tool and needs a .NET SDK. This repository has no
+      # `global.json` — it builds no .NET — so no SDK version is pinned here, and
+      # this step assumes the `ubuntu-latest` image ships one. That assumption is
+      # checked rather than trusted: the step below names it, prints the version it
+      # found, and says exactly what to add if the image ever stops carrying it.
+      # (The model repository pins its SDK through `global.json` and
+      # `actions/setup-dotnet`; there is no `global.json` here to read a version
+      # from, and inventing one would pin a toolchain this repository does not use.)
+      - name: A .NET SDK is available for docfx
+        run: |
+          if ! command -v dotnet >/dev/null 2>&1; then
+            echo "::error::no dotnet on this runner. docfx is a .NET tool: add an actions/setup-dotnet step with an explicit dotnet-version above this one."
+            exit 1
+          fi
+          dotnet --version
+
+      #
+      # docfx itself is pinned deliberately: the build runs with
+      # `--warningsAsErrors`, so a newer docfx that warns about something new would
+      # turn this job red with no change to the repository. 2.81.0 is the version
+      # the model repository pins; bump it on purpose, in its own commit.
+      - name: Install docfx
+        run: dotnet tool install -g docfx --version 2.81.0
+
+      # Where link, xref and TOC integrity is actually checked.
+      - name: Build the site
+        run: docfx build docfx.json --warningsAsErrors
+
+      # `_site` is docfx's default destination and the value of `build.dest` in
+      # `docfx.json`. If that key ever changes, this path changes with it.
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  # Publication is tag-only: the published site always reflects a released version.
+  deploy:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

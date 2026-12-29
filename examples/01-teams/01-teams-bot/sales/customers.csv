@@ -1,0 +1,10 @@
+id,name,city,sales_rep,revenue_2026,outstanding,last_order
+CLI-001,Lavigne Company,Nîmes,U-002,84000,12400,2026-11-27
+CLI-002,Groupe Perrin,Montpellier,U-002,31200,3150,2026-12-01
+CLI-003,Atelier Fabre,Alès,U-005,19800,0,2026-12-02
+CLI-004,Mairie de Sernhac,Sernhac,U-005,45600,15200,2026-11-28
+CLI-005,Rhône Clinic,Avignon,U-002,62750,0,2026-11-19
+
+# November 2026 purchases, per customer — this is the sales rep's typical question:
+#   "give me Lavigne's purchases over the month"
+# Expected answer: 20 000 € over November (12 400 + 7 600).

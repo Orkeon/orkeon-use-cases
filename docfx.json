@@ -1,0 +1,21 @@
+{
+  "build": {
+    "content": [
+      { "files": ["docs/toc.yml", "docs/*.md", "docs/**/*.md"], "exclude": ["docs/guides/**/guide.md"] },
+      { "files": ["*.md", "toc.yml"], "exclude": ["_site/**", "CLAUDE.md"] }
+    ],
+    "resource": [
+      { "files": ["docs/guides/**/images/**"] }
+    ],
+    "dest": "_site",
+    "globalMetadata": {
+      "_appName": "Orkeon use cases",
+      "_appTitle": "Orkeon use cases",
+      "_enableSearch": true
+    },
+    "globalMetadataFiles": [],
+    "template": ["default", "modern"],
+    "postProcessors": [],
+    "noLangKeyword": false
+  }
+}

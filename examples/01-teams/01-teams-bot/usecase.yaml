@@ -1,0 +1,24 @@
+# Use-case sheet: the hand-written fields of this use case in examples/usecases.json.
+# Layout and rules: examples/README.md, "The use-case sheet (usecase.yaml)".
+kind: "use-case"
+title:
+  fr: ""
+  en: "Front desk assistant in Teams"
+  es: ""
+  de: ""
+  zh-Hans: ""
+problem:
+  fr: ""
+  en: "I want to ask my question in Teams and get an answer whose figures are computed, and to drop off a file and receive one back"
+  es: ""
+  de: ""
+  zh-Hans: ""
+tags: ["microsoft-teams", "chat-bot", "employee-self-service", "computed-figures", "per-person-memory", "file-exchange"]
+mounts:
+  - "./sales:/sales:ro"
+  - "./hr:/hr:ro"
+  - "./inbox:/inbox:rw"
+  - "./deliverables:/deliverables:rw"
+  - "./journal:/journal:rw"
+importable: true
+guide: "docs/guides/teams"

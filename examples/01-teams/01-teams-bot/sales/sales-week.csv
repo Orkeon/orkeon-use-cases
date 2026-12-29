@@ -1,0 +1,10 @@
+date,customer,amount_excl_tax,vat,status,sales_rep
+2026-11-24,Lavigne Company,12 400,20%,paid,U-002
+2026-11-25,Groupe Perrin,3 150,20%,pending,U-002
+2026-11-26,Atelier Fabre,890,20%,paid,U-005
+2026-11-27,Lavigne Company,7 600,20%,paid,U-002
+2026-11-28,Mairie de Sernhac,15 200,20%,pending,U-005
+2026-12-01,Groupe Perrin,2 050,20%,paid,U-002
+2026-12-02,Atelier Fabre,4 300,20%,paid,U-005
+
+# Week total: 45 590 € excl. tax

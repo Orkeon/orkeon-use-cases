@@ -1,0 +1,11 @@
+id,customer,probable_amount_excl_tax,stage,sales_rep,expected_close_date
+AFF-001,Lavigne Company,18500,negotiation,U-002,2026-12-20
+AFF-002,Groupe Perrin,7200,qualification,U-002,2027-01-15
+AFF-003,Rhône Clinic,26000,proposal,U-002,2027-01-10
+AFF-004,Mairie de Sernhac,9400,negotiation,U-005,2026-12-18
+AFF-005,Atelier Fabre,3100,qualification,U-005,2027-02-05
+
+# The portfolio of deals in progress, per customer — this is the sales rep's second typical
+# question: "which deals are in negotiation?"
+# Expected answer: 2 deals in negotiation — Lavigne 18 500 € (U-002) and
+#   Mairie de Sernhac 9 400 € (U-005), that is 27 900 € in total.

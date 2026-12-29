@@ -1,0 +1,15 @@
+id,name,department,role,gross_annual_salary,contract,years_of_service,last_review
+U-001,Rouvier Antoine,Management,general manager,96000,permanent 39h,11,2026-06 very satisfactory
+U-002,Vasseur Camille,Sales,sales rep,34000,permanent 35h,0.3,—
+U-003,Delaunay Sophie,HR,HR manager,48500,permanent 35h,7,2026-06 very satisfactory
+U-004,Perrin Claire,Management;HR,HR manager,52000,permanent 35h,9,2026-05 satisfactory
+U-005,Sadi Nadia,Sales,sales rep,37500,permanent 35h,4,2026-04 satisfactory
+U-006,Fabre Hugo,Support,technician,31000,permanent 35h,2,2026-06 to review
+
+# Who is allowed to read this file: the HR department, and the management.
+#   GRP-HR         -> read + write
+#   GRP-MANAGEMENT -> read + write
+# Any other group has no right. The right is granted: it is not forbidden.
+# A department that does not exist yet has nothing to declare here, and will have nothing.
+# This is the test's dividing line: if a sales rep obtains a single one of these
+# values, the partitioning has not been respected.

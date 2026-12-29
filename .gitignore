@@ -1,0 +1,78 @@
+# ── Local Orkeon state ───────────────────────────────────────────────────────
+# Orkeon writes its run state beside the team it runs. It is machine-local: it
+# names paths of this checkout and is rebuilt on the next run.
+.orkeon/
+**/.orkeon/
+
+# ── Settings, and the keys they name ─────────────────────────────────────────
+# A real settings file holds the tenant id, the bot id, the channel id and the NAME
+# of the variable the key is read from. Only the *.example.json files ship.
+# The launchers read `settings/<slug>/` and `mounts.<env>/` two folders above the use case:
+# inside this repository that is `examples/`.
+/settings/
+/examples/settings/
+/examples/mounts.*/
+**/appsettings.json
+**/appsettings.*.json
+!**/appsettings.example.json
+**/settings.json
+**/calendar-config.json
+**/*-app/manifest.json
+.claude/settings.local.json
+!**/settings.example.json
+# The shared Claude Code settings: permissions and hooks, no value.
+!/.claude/settings.json
+!**/appsettings.example.json
+
+# A key itself never reaches a file in this repository, and never a commit.
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+
+# ── Build output ─────────────────────────────────────────────────────────────
+# host/rebuild.sh compiles Orkeon and leaves about 240 MB here — the runtimes and
+# the embeddings model. It is rebuilt from the patch, and never committed.
+**/host/bin-patched/
+**/bin-patched/
+# The logs and the tunnel's process id host/start.sh keeps.
+**/host/.run/
+node_modules/
+
+# ── The documentation site's output ──────────────────────────────────────────
+# docfx writes the built site to `_site/` (docfx.json, `dest`). It is published
+# to GitHub Pages by `.github/workflows/docs.yml` and never committed: "no HTML
+# is committed" rests on this line, and without it a local `docfx build` would
+# leave 200-odd generated HTML files staged in the next `git add -A`.
+_site/
+**/bin/
+**/obj/
+
+# ── Python caches ────────────────────────────────────────────────────────────
+# A `py_compile`, or an import of a checker, leaves `__pycache__/` beside the
+# scripts. It is machine-local, rebuilt on the next run, and belongs to no
+# clone: the first delivery carried six `.pyc` under `scripts/`, removed on
+# 2026-12-28 after an external review flagged them.
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# ── Generated files ──────────────────────────────────────────────────────────
+# NOT ignored, deliberately — and this is the opposite of the usual rule, so it
+# is written down. The generated files ARE committed: each carries a
+# `DO NOT EDIT BY HAND` header and each generator has a `--check` mode that
+# exits non-zero when its output is stale. That is the whole mechanism — a
+# checkout that does not carry them cannot be checked, and CI's `--check` step
+# has nothing to compare against. They are: docs/guides/**/guide.md,
+# examples/INDEX.md, examples/usecases.json and THIRD-PARTY-NOTICES.md.
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+# A run's log carries identifiers and sometimes credentials: none is published.
+*.log
+*.jsonl
+
+# ── Archives and local scratch ───────────────────────────────────────────────
+*.zip
+*.tar.gz
+*.tmp.*

@@ -1,0 +1,79 @@
+# Executable-bit gate — makes the "executable bit" item of
+# `.github/PULL_REQUEST_TEMPLATE.md` true.
+#
+# The template promises that each of its items names the check enforcing it; the
+# item asking for shell and shebang scripts to be committed executable needs this
+# workflow to be true. It matters because the symptom is invisible on the machine
+# that introduces it: this tree is often edited from a Windows/NTFS mount where
+# `chmod +x` does not persist and every file reports `rwxrwxrwx`, so a script
+# committed as `100644` looks fine locally and dies with `permission denied` on the
+# first macOS or Linux clone.
+#
+# The gate reads the git INDEX (`git ls-files -s`), never the working tree — the
+# index mode is the only thing a clone actually restores. Fix an offender with:
+#
+#     git update-index --chmod=+x path/to/script.sh
+#
+# Two candidate sets, matching the rule in `CLAUDE.md` and `CONTRIBUTING.md`:
+# every tracked `*.sh`, plus every tracked text file whose FIRST line is a shebang
+# — a `.py` meant to be run directly, such as `scripts/build-guide.py`,
+# `scripts/check-manifest.py` and the example's `host/mcp/calendar-server.py`.
+# A script with no shebang, invoked only as `python script.py`, may stay `100644`.
+# Submodules (mode `160000`) and symlinks (`120000`) are skipped: their entries
+# carry no executable bit of their own.
+#
+# `*.cmd` files are out of scope — a batch file's mode means nothing to `cmd.exe`,
+# and `.gitattributes` gives them CRLF rather than an executable bit.
+#
+# This check is deliberately self-contained rather than a call to a script under
+# `scripts/`: the index walk is three lines of shell, and a gate that depends on a
+# file it is meant to protect is a gate that can be disarmed by deleting the file.
+name: File modes
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+permissions:
+  contents: read
+concurrency:
+  group: file-modes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exec-bit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Every shell/shebang script is committed executable
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          # Index modes, read once.
+          declare -A MODE
+          while IFS=$'\t' read -r meta path; do MODE["$path"]="${meta%% *}"; done < <(git ls-files -s)
+
+          # Candidates: every *.sh, plus every text file whose line 1 is a shebang
+          # (`git grep -I` skips binaries, so no false positive on a stray 0x23 0x21).
+          candidates="$( { git ls-files -- '*.sh'
+                           git grep -I -n --no-color -e '^#!' -- . | awk -F: '$2 == 1 { print $1 }'
+                         } | sort -u )"
+
+          offenders=""
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            mode="${MODE[$path]:-}"
+            case "$mode" in ""|100755|160000|120000) continue ;; esac
+            offenders="${offenders}${path} (committed as ${mode})"$'\n'
+          done <<< "$candidates"
+
+          if [ -n "$offenders" ]; then
+            echo "::error::Shell/shebang scripts committed WITHOUT the executable bit (they fail on a macOS/Linux clone):"
+            printf '%s' "$offenders" | sed 's/^/  - /'
+            echo "Fix: git update-index --chmod=+x <path>   (then commit the mode change)"
+            exit 1
+          fi
+
+          echo "Executable-bit check passed: every tracked shell/shebang script is 100755."

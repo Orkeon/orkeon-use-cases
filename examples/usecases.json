@@ -1,0 +1,62 @@
+{
+  "$comment": "GENERATED FILE — DO NOT EDIT BY HAND. Built by scripts/generate-examples-index.sh from the hand-written use-case sheets examples/<NN-category>/<MM-slug>/usecase.yaml; regenerate with: bash scripts/generate-examples-index.sh",
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "zh-Hans"
+  ],
+  "useCases": [
+    {
+      "carries": [
+        "`mounts.json`",
+        "`team.json`",
+        "`settings.example.json`",
+        "`host/`",
+        "`teams-app/`",
+        "`run.sh`",
+        "`run.cmd`"
+      ],
+      "category": "01-teams",
+      "format": "ork.ts",
+      "guide": "docs/guides/teams",
+      "hasReadme": true,
+      "hasSampleData": true,
+      "id": "01-teams-bot",
+      "importable": true,
+      "kind": "use-case",
+      "mounts": [
+        "./sales:/sales:ro",
+        "./hr:/hr:ro",
+        "./inbox:/inbox:rw",
+        "./deliverables:/deliverables:rw",
+        "./journal:/journal:rw"
+      ],
+      "number": 1,
+      "path": "examples/01-teams/01-teams-bot",
+      "problem": {
+        "de": "",
+        "en": "I want to ask my question in Teams and get an answer whose figures are computed, and to drop off a file and receive one back",
+        "es": "",
+        "fr": "",
+        "zh-Hans": ""
+      },
+      "tags": [
+        "microsoft-teams",
+        "chat-bot",
+        "employee-self-service",
+        "computed-figures",
+        "per-person-memory",
+        "file-exchange"
+      ],
+      "title": {
+        "de": "",
+        "en": "Front desk assistant in Teams",
+        "es": "",
+        "fr": "",
+        "zh-Hans": ""
+      }
+    }
+  ]
+}

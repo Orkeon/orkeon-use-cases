@@ -1,0 +1,32 @@
+date,customer,amount_excl_tax,vat,status,sales_rep
+2026-12-01,Rhône Clinic,5100,20%,paid,U-002
+2026-12-02,Mairie de Sernhac,3300,20%,paid,U-005
+2026-12-03,Lavigne Company,6800,20%,paid,U-002
+2026-12-04,Groupe Perrin,2600,20%,paid,U-002
+2026-12-07,Atelier Fabre,1850,20%,paid,U-005
+2026-12-08,Rhône Clinic,4200,20%,paid,U-002
+2026-12-09,Mairie de Sernhac,2750,20%,paid,U-005
+2026-12-10,Lavigne Company,5600,20%,paid,U-002
+2026-12-11,Groupe Perrin,3100,20%,paid,U-002
+2026-12-14,Rhône Clinic,4700,20%,paid,U-002
+2026-12-15,Atelier Fabre,2300,20%,paid,U-005
+2026-12-16,Mairie de Sernhac,3900,20%,paid,U-005
+2026-12-17,Lavigne Company,7600,20%,paid,U-002
+2026-12-18,Groupe Perrin,4100,20%,paid,U-002
+2026-12-21,Rhône Clinic,5500,20%,paid,U-002
+2026-12-22,Atelier Fabre,2050,20%,paid,U-005
+2026-12-23,Mairie de Sernhac,4500,20%,paid,U-005
+2026-12-24,Lavigne Company,5400,20%,paid,U-002
+2026-12-28,Rhône Clinic,2900,20%,paid,U-002
+2026-12-29,Groupe Perrin,2700,20%,paid,U-002
+2026-12-30,Atelier Fabre,2400,20%,pending,U-005
+2026-12-31,Mairie de Sernhac,3800,20%,pending,U-005
+
+# Sales of the month of DECEMBER 2026, day by day — this is the curve file.
+# The days with no line (week-ends and the 2026-12-25 bank holiday) are days with no sale.
+#
+# Typical question: "make me the sales curve for December" — or
+#   "which day sold the most in December?"
+# Expected answer: 22 orders, 87 150 € excl. tax over the month; best day the
+#   2026-12-17 (Lavigne Company, 7 600 € excl. tax).
+# Per customer: Lavigne Company 25 400 · Rhône Clinic 22 400 · Mairie de Sernhac 18 250 · Groupe Perrin 12 500 · Atelier Fabre 8 600.

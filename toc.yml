@@ -1,0 +1,4 @@
+# The site's top bar. This repository compiles nothing and publishes no API reference, so where the
+# model repository has a second entry for `api/`, this one has the documentation tree alone.
+- name: Documentation
+  href: docs/

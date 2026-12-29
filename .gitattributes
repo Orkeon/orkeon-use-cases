@@ -1,0 +1,41 @@
+###############################################################################
+# Line endings, normalised once: the repository stores LF and every working tree
+# gets LF, Windows included. The exceptions are named, and each says why.
+###############################################################################
+* text=auto eol=lf
+
+# A batch file is read by cmd.exe, which wants CRLF — a label placed after a bare
+# LF can be missed. LF in the repository, CRLF in every working tree.
+*.cmd text eol=crlf
+
+# A shell script is read by bash, which refuses CRLF: the shebang stops being a
+# shebang and the file will not run. LF, whatever the platform.
+*.sh text eol=lf
+
+###############################################################################
+# Source and data files — LF, for cross-platform consistency
+###############################################################################
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+
+###############################################################################
+# Images are treated as binary by default; a checkout must never
+# rewrite their bytes.
+###############################################################################
+*.webp binary
+*.png binary
+*.ico binary
+
+###############################################################################
+# Generated files — marked so a reader sees at a glance that they are build
+# products, not files to edit.
+###############################################################################
+docs/guides/**/guide.md  linguist-generated
+examples/INDEX.md        linguist-generated
+examples/usecases.json   linguist-generated

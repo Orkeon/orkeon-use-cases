@@ -1,0 +1,36 @@
+# Navigation of the documentation tree of the docfx site.
+# Same page set as docs/INDEX.md (the source of truth for the doc map) — update both; grouping/order may differ.
+- name: Overview
+  href: INDEX.md
+- name: Microsoft Teams — the first use case
+  items:
+    - name: The guide — putting an Orkeon crew inside Microsoft Teams
+      href: guides/teams/README.md
+    - name: Start here
+      href: guides/teams/00-start-here.md
+    - name: A bot in Teams
+      href: guides/teams/01-bot-in-teams.md
+    - name: The chat_* tools
+      href: guides/teams/02-agent-tools-chat.md
+    - name: The crew and the memory
+      href: guides/teams/03-crew-and-memory.md
+    - name: What was measured, and what is missing
+      href: guides/teams/04-test-report-and-limits.md
+    - name: Possible uses and security issues
+      href: guides/teams/05-possible-uses.md
+    - name: The demonstration
+      href: guides/teams/06-the-demo.md
+    - name: The 96 controls, one by one
+      href: guides/teams/07-controls.md
+    - name: Orkeon's own documentation
+      href: guides/teams/references.md
+- name: Architecture Decision Records
+  items:
+    - name: The register
+      href: adr/README.md
+    - name: ADR-001 — English only, with no French mirror
+      href: adr/ADR-001-english-only.md
+    - name: ADR-002 — The guide cites Orkeon; it does not restate it
+      href: adr/ADR-002-cite-do-not-restate.md
+    - name: ADR-003 — Two kinds of project
+      href: adr/ADR-003-two-kinds-of-project.md

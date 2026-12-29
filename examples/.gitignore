@@ -1,0 +1,29 @@
+# What a run leaves in this tree, and what no commit carries.
+#
+# ── The mount folders of a use case ──────────────────────────────────────────────────────────────
+# A mount folder is the team's data folder: git keeps each one through its `.gitkeep`, never what
+# the team finds or leaves there. Their names are free — they come from the use case's own
+# `mounts.json` — so the rule cannot be enumerated here. It is written in the use case's own
+# `.gitignore`, generated from its `mounts.json` by `orkeon-bench scaffold`, and it reads:
+#
+#   /inbox/*
+#   !/inbox/.gitkeep
+#   /deliverables/*
+#   !/deliverables/.gitkeep
+#   /journal/*
+#   !/journal/.gitkeep
+#
+# `01-teams/01-teams-bot/.gitignore` is that file, in its generated form.
+#
+# A mount folder that ships sample data instead — the `sales/` and `hr/` of that same use case — is
+# tracked in full: what a use case reads as an example is part of what it demonstrates.
+
+# ── Orkeon's run state ───────────────────────────────────────────────────────────────────────────
+# Orkeon writes it beside the team it runs. It is machine-local: it names paths of this checkout
+# and is rebuilt on the next run.
+.orkeon/
+**/.orkeon/
+
+# ── The report of a whole-catalogue run ──────────────────────────────────────────────────────────
+# Written by `test-all-examples.sh`, one file per run, named by its date.
+test-reports/

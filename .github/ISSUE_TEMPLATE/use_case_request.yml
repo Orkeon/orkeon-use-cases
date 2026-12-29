@@ -1,0 +1,56 @@
+name: Project request
+description: Propose an example, or a use case proven on a real platform
+labels: ["enhancement"]
+title: "[project]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An **example** is code that runs and a README that says how. A **use case**
+        adds a guide and a verdict on each control that was played.
+        `CONTRIBUTING.md` compares the two.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of project
+      options:
+        - Example
+        - Use case
+        - Not sure yet
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: The platform
+      description: What the crew would talk to — a chat product, a mail account, a drive, a calendar, an internal API.
+      placeholder: "e.g. Microsoft Teams, Slack, a self-hosted Nextcloud"
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What the project would do
+      description: One paragraph, in the words of the person who would use it. What they ask, and what comes back.
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: What it must prove
+      description: For a use case. What would have to be true for this use case to be worth publishing — a result a reader could not get from the platform's own documentation? Name the controls you would want run.
+  - type: textarea
+    id: exists
+    attributes:
+      label: What already exists
+      description: Any crew, script, guide or trial you have, and where it lives. An existing prototype is a fine starting point — this repository adopts one through the same steps as a new one.
+  - type: dropdown
+    id: shape
+    attributes:
+      label: What you are offering
+      options:
+        - A project I would write myself
+        - A project I would like someone else to write
+        - An idea only, to be discussed before anything is written
+    validations:
+      required: true

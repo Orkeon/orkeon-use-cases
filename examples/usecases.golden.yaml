@@ -1,0 +1,42 @@
+# Golden queries of the catalogue search over examples/usecases.json.
+#
+# Each case is a need phrased the way a user types it, and the ids of examples/usecases.json a
+# good answer must hold in its first five results.
+#
+# Every case is in English, the only language this repository writes (ADR-001): the sheets carry
+# their `title` and `problem` in `en` alone, and the other four language keys stay empty.
+#
+# Nothing in this repository runs these cases yet, and no threshold is enforced: a floor is set
+# once a first real measurement exists.
+name: usecases-golden
+k: 5
+cases:
+  - id: g-01
+    lang: en
+    query: "I want to ask my question in Teams and get an answer with figures"
+    expected: [01-teams-bot]
+
+  - id: g-02
+    lang: en
+    query: "a chat bot that answers employees' questions in Microsoft Teams"
+    expected: [01-teams-bot]
+
+  - id: g-03
+    lang: en
+    query: "employees ask their own questions and get an answer without leaving Teams"
+    expected: [01-teams-bot]
+
+  - id: g-04
+    lang: en
+    query: "I want the numbers computed, not estimated"
+    expected: [01-teams-bot]
+
+  - id: g-05
+    lang: en
+    query: "an assistant that remembers what each person asked before"
+    expected: [01-teams-bot]
+
+  - id: g-06
+    lang: en
+    query: "I want to drop off a file and receive one back"
+    expected: [01-teams-bot]

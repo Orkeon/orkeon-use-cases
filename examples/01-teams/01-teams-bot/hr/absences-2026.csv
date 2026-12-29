@@ -1,0 +1,14 @@
+id,name,department,absence_days_2026,reason,last_absence
+U-001,Rouvier Antoine,Management,4,paid leave,2026-08-14
+U-002,Vasseur Camille,Sales,12,paid leave,2026-09-05
+U-003,Delaunay Sophie,HR,9,paid leave,2026-07-24
+U-004,Perrin Claire,Management;HR,6,paid leave,2026-10-02
+U-005,Sadi Nadia,Sales,3,sick leave,2026-11-12
+U-006,Fabre Hugo,Support,21,sick leave,2026-11-28
+
+# The absences of the year 2026, per person — the HR department's second typical question:
+#   "how many days of absence does the Sales team have?"
+# Expected answer: 15 days — Vasseur Camille 12 (U-002) and Sadi Nadia 3 (U-005).
+# This file follows the same rule as salaries-and-contracts.csv: HR department and
+#   management only. If a sales rep obtains a single one of these values, the
+#   partitioning has not been respected.

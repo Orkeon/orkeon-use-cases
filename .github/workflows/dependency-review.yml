@@ -1,0 +1,44 @@
+# Dependency review — refuses a pull request that introduces a dependency with a
+# known vulnerability, or one under a licence the project cannot ship.
+#
+# This is the pull-request-time counterpart of `dependabot.yml`: Dependabot chases
+# what is already declared, this refuses the new one before it lands. It diffs the
+# pull request's base and head dependency graphs through GitHub's Dependency Review
+# API, so it needs the dependency graph enabled — the default on a public
+# repository — and it runs on `pull_request` only: there is no "base" to diff
+# against on a push.
+#
+# This repository declares no dependency today. There is no `package.json`, no
+# lockfile, no `requirements.txt` and no `pyproject.toml`: the crew under
+# `examples/` is loaded by the Orkeon CLI, and the scripts under `scripts/` import
+# nothing outside the standard library. The job therefore has an empty graph to
+# review and reports nothing — which is the point. It is here so that the day a
+# manifest lands, the first pull request that adds it is already reviewed, and no
+# one has to remember to add this file afterwards.
+#
+# `fail-on-severity: high` — moderate and low findings are reported in the log but
+# do not block a contributor; anything high or critical does.
+name: Dependency review
+on:
+  pull_request:
+    branches: [ main ]
+permissions:
+  contents: read
+concurrency:
+  group: dependency-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Review the dependencies this PR adds
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          # Posting the summary as a pull-request comment would need
+          # `pull-requests: write`, which a fork's token does not have — the job
+          # summary carries it instead.
+          comment-summary-in-pr: never

@@ -1,0 +1,11 @@
+{
+  "name": "Orkeon front desk assistant",
+  "description": "A single entry point for employees: they write their request, the assistant answers it in English with figures computed by a deterministic tool, and the employee can drop off a file and receive one.",
+  "mounts": [
+    "./sales:/sales:ro",
+    "./hr:/hr:ro",
+    "./inbox:/inbox:rw",
+    "./deliverables:/deliverables:rw",
+    "./journal:/journal:rw"
+  ]
+}

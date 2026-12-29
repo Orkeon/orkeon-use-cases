@@ -1,0 +1,110 @@
+diff --git a/src/hosting/Orkeon.Host/Gateway/ChatGateway.cs b/src/hosting/Orkeon.Host/Gateway/ChatGateway.cs
+index f6e6cda3..106c144c 100644
+--- a/src/hosting/Orkeon.Host/Gateway/ChatGateway.cs
++++ b/src/hosting/Orkeon.Host/Gateway/ChatGateway.cs
+@@ -96,7 +96,7 @@ internal sealed partial class ChatGateway
+         {
+             result = await _runner.RunAsync(
+                 crewName,
+-                text,
++                WithSender(message.SenderId, text),
+                 origin,
+                 progress => Report(message, responder, progress, ct),
+                 // The acknowledgement rides on admission, not before it: acknowledging first
+@@ -139,7 +139,7 @@ internal sealed partial class ChatGateway
+ 
+     private Task<PreparedRun> PrepareRunAsync(InboundMessage message, IAttachmentSource? source, string text, CancellationToken token) =>
+         _files is null || source is null
+-            ? Task.FromResult(new PreparedRun(text))
++            ? Task.FromResult(new PreparedRun(WithSender(message.SenderId, text)))
+             : ChatReception.PrepareAsync(_files, message, source, text, token);
+ 
+     private static string? NotTakenNotice(InboundMessage message, IAttachmentSource? source)
+@@ -280,6 +280,29 @@ internal sealed partial class ChatGateway
+     [LoggerMessage(Level = LogLevel.Warning, Message = "The whole answer of a run from {Channel} could not be kept")]
+     private partial void LogReplyNotKept(Exception ex, string channel);
+ 
++    /// <summary>
++    /// What a crew is given to work on: the sender's id, then what they said.
++    ///
++    /// DEMONSTRATION PATCH — campaign TEAMS-01. Upstream the identity stops here: the allow-list compares the
++    /// sender's id, and the crew is handed the text alone. No crew can therefore authorize per person, and a
++    /// conversation with no room (a private chat) falls to the default crew with the caller unknown.
++    ///
++    /// The id is already in hand — it is the very value the allow-list just compared, and the same value a
++    /// directory lookup keys on (<c>aadObjectId</c>) — so a crew that reads a directory can apply per-person
++    /// rights, in a channel and in a private chat alike.
++    ///
++    /// Concatenation is deliberate and minimal, to keep this patch one line at the call site. The clean shape is
++    /// to carry the identity as a structured field of the run rather than as the first line of its prompt.
++    /// <para>
++    /// It has to be stamped in <b>two</b> places, not one: the call site below is overwritten later, because
++    /// <c>HostedConversation.PrepareAsync</c> "replaces the run's prompt and variables" (<c>CrewRunner.cs</c>).
++    /// Stamping the call site alone is what a first reading suggests, and the crew then sees no badge at all —
++    /// measured, campaign TEAMS-01, run 01M8YB54XHMQBEFH7Z9P9G5SAD.
++    /// </para>
++    /// </summary>
++    internal static string WithSender(string senderId, string text) =>
++        string.IsNullOrWhiteSpace(senderId) ? text : $"{senderId}\n{text}";
++
+     [LoggerMessage(Level = LogLevel.Warning, Message = "Refused a message from {Channel} sender {SenderId}: not on the allow list")]
+     private partial void LogRefused(string channel, string senderId);
+ }
+diff --git a/src/hosting/Orkeon.Host/Gateway/ChatReception.cs b/src/hosting/Orkeon.Host/Gateway/ChatReception.cs
+index 3fa59e1f..d711d877 100644
+--- a/src/hosting/Orkeon.Host/Gateway/ChatReception.cs
++++ b/src/hosting/Orkeon.Host/Gateway/ChatReception.cs
+@@ -70,7 +70,7 @@ internal static partial class ChatReception
+ 
+         var earlier = await files.ListInboxAsync(conversation, ct).ConfigureAwait(false);
+         var here = kept.Select(k => k.Path).ToHashSet(StringComparer.Ordinal);
+-        return new PreparedRun(Prompt(text, kept, [.. earlier.Where(f => !here.Contains(f.Path))], refused))
++        return new PreparedRun(Prompt(ChatGateway.WithSender(message.SenderId, text), kept, [.. earlier.Where(f => !here.Contains(f.Path))], refused))
+         {
+             RefusedFiles = refused,
+             Images =
+diff --git a/src/hosting/Orkeon.Host/Gateway/TeamsActivity.cs b/src/hosting/Orkeon.Host/Gateway/TeamsActivity.cs
+index 84c78852..9d7101c3 100644
+--- a/src/hosting/Orkeon.Host/Gateway/TeamsActivity.cs
++++ b/src/hosting/Orkeon.Host/Gateway/TeamsActivity.cs
+@@ -13,6 +13,7 @@ internal sealed record TeamsActivity
+     private const string FileAttachmentType = "application/vnd.microsoft.teams.file.download.info";
+ 
+     public string? Type { get; private init; }
++    public string? Name { get; private init; }
+     public string? Id { get; private init; }
+     public string? ChannelId { get; private init; }
+     public string? ServiceUrl { get; private init; }
+@@ -65,6 +66,7 @@ internal sealed record TeamsActivity
+         return new TeamsActivity
+         {
+             Type = TextOf(root, "type"),
++            Name = TextOf(root, "name"),
+             Id = TextOf(root, "id"),
+             ChannelId = TextOf(root, "channelId"),
+             ServiceUrl = TextOf(root, "serviceUrl"),
+diff --git a/src/hosting/Orkeon.Host/Gateway/TeamsChannel.cs b/src/hosting/Orkeon.Host/Gateway/TeamsChannel.cs
+index 89fbe379..0edd5c79 100644
+--- a/src/hosting/Orkeon.Host/Gateway/TeamsChannel.cs
++++ b/src/hosting/Orkeon.Host/Gateway/TeamsChannel.cs
+@@ -283,6 +283,10 @@ internal sealed partial class TeamsChannel : IChatChannel, IAsyncDisposable, IDi
+         TeamsActivity activity, Uri serviceUrl, Func<InboundMessage, CancellationToken, Task> onMessage, CancellationToken ct)
+     {
+         // A join, a reaction, an edit, another card's invoke, another bot: acknowledged, and nothing more.
++        // DEMONSTRATION PATCH — campaign TEAMS-01: every activity is logged, so that an invoke the gateway
++        // then ignores is visible. Upstream, only the refused and the id-less ones leave a trace, and a card
++        // action Teams rejects ("this card action is not supported by <bot>") leaves nothing at all.
++        LogActivity(activity.Type, activity.Name, activity.Consent is not null, activity.ConversationType);
+         var consent = _files is null ? null : activity.Consent;
+         if ((activity.Type != "message" && consent is null) || activity.IsFromBot)
+             return HttpStatusCode.OK;
+@@ -552,6 +556,9 @@ internal sealed partial class TeamsChannel : IChatChannel, IAsyncDisposable, IDi
+     [LoggerMessage(Level = LogLevel.Warning, Message = "Teams:SharePointNames is empty: no file of a personal chat is read, and none is sent")]
+     private partial void LogNoSharePoint();
+ 
++    [LoggerMessage(Level = LogLevel.Information, Message = "Teams activity received: type={Type} name={Name} consent={HasConsent} conversation={ConversationType}")]
++    private partial void LogActivity(string? type, string? name, bool hasConsent, string? conversationType);
++
+     [LoggerMessage(Level = LogLevel.Warning, Message = "Teams:CertificatePathEnvironmentVariable names no certificate: files pass by the temporary addresses Microsoft ends on 2027-03-01, and no file passes after")]
+     private partial void LogNoCertificate();
+ 

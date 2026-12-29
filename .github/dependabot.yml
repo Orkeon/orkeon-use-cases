@@ -1,0 +1,22 @@
+# Dependency updates. One entry, because this repository declares one ecosystem.
+#
+# `github-actions` is the load-bearing one: every workflow in `.github/workflows/`
+# pins its actions by commit SHA, so this entry is what keeps those SHAs fresh. It
+# is also the only entry that can do anything here — the repository has, for now, no
+# `package.json`, no lockfile, no `requirements.txt`, no `pyproject.toml` and no
+# Dockerfile. The crew under `examples/` is TypeScript, but it carries no manifest:
+# the Orkeon CLI compiles it with its own toolchain, so there is no lockfile for an
+# `npm` entry to watch.
+#
+# Add the entry with the manifest, in the same pull request: a `pip` entry with no
+# `requirements.txt` to read is a Dependabot configuration error, not a no-op.
+#
+# No `labels`, `reviewers`, `assignees` or `commit-message` block: the defaults are
+# used, so the branch names stay `dependabot/github_actions/<name>-<version>`.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday

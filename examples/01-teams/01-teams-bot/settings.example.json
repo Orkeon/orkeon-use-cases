@@ -1,0 +1,45 @@
+{
+  "Llm": {
+    "BaseUrl": "https://<your-endpoint>/v1",
+    "Model": "<your model>",
+    "TimeoutSeconds": 600,
+    "ApiKeyEnvVar": "ANTHROPIC_AUTH_TOKEN",
+    "MaxTokens": 16384,
+    "ContextWindowTokens": 60000
+  },
+  "RateLimiting": {
+    "MaxConcurrentRequests": 1,
+    "QueueLimit": 32
+  },
+  "Security": {
+    "Url": {
+      "AllowedDomains": [
+        "orkeon.org"
+      ],
+      "BlockPrivateIPs": true,
+      "ResolveDNS": true
+    }
+  },
+  "Orkeon": {
+    "Rag": {
+      "Provider": "sqlite"
+    },
+    "Sqlite": {
+      "ConnectionString": "Data Source=/journal/rag.db"
+    }
+  },
+  "MCP": {
+    "Servers": {
+      "calendar": {
+        "Command": "python3",
+        "Args": [
+          "-I",
+          "<your workshop>/host/mcp/calendar-server.py"
+        ],
+        "Transport": "Stdio",
+        "ConnectTimeout": "00:00:30",
+        "CallTimeout": "00:01:00"
+      }
+    }
+  }
+}

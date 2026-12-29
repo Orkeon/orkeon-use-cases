@@ -1,0 +1,27 @@
+{
+  "tenant": "<tenant id>",
+  "client_id": "<application (client) id>",
+  "secret_env": "ORKEON_TEAMS_APP_SECRET",
+
+  "timezone": "Europe/Paris",
+  "day_start": 9,
+  "day_end": 18,
+  "step_minutes": 30,
+
+  "accounts": [
+    {
+      "key": "me",
+      "names": ["me", "owner", "<your first name>"],
+      "id": "<object id>",
+      "address": "<you>@<your-tenant>.onmicrosoft.com",
+      "label": "<Your Name>"
+    },
+    {
+      "key": "colleague",
+      "names": ["colleague", "<their first name>"],
+      "id": "<object id>",
+      "address": "<them>@<your-tenant>.onmicrosoft.com",
+      "label": "<Their Name>"
+    }
+  ]
+}

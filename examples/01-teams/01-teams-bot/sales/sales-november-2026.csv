@@ -1,0 +1,35 @@
+date,customer,amount_excl_tax,vat,status,sales_rep
+2026-11-02,Rhône Clinic,3400,20%,paid,U-002
+2026-11-03,Groupe Perrin,1900,20%,paid,U-002
+2026-11-04,Atelier Fabre,1450,20%,paid,U-005
+2026-11-05,Rhône Clinic,2800,20%,paid,U-002
+2026-11-06,Mairie de Sernhac,2300,20%,paid,U-005
+2026-11-09,Rhône Clinic,4100,20%,paid,U-002
+2026-11-10,Groupe Perrin,2600,20%,paid,U-002
+2026-11-12,Atelier Fabre,1250,20%,paid,U-005
+2026-11-13,Rhône Clinic,3700,20%,paid,U-002
+2026-11-16,Mairie de Sernhac,3150,20%,paid,U-005
+2026-11-17,Groupe Perrin,2050,20%,paid,U-002
+2026-11-18,Atelier Fabre,1900,20%,paid,U-005
+2026-11-19,Rhône Clinic,2400,20%,pending,U-002
+2026-11-20,Mairie de Sernhac,1800,20%,paid,U-005
+2026-11-23,Groupe Perrin,1500,20%,pending,U-002
+2026-11-24,Lavigne Company,12400,20%,paid,U-002
+2026-11-25,Groupe Perrin,3150,20%,pending,U-002
+2026-11-26,Atelier Fabre,890,20%,paid,U-005
+2026-11-27,Lavigne Company,7600,20%,paid,U-002
+2026-11-28,Mairie de Sernhac,15200,20%,pending,U-005
+
+# Sales of the month of NOVEMBER 2026, day by day — this is the curve file.
+# The lines of 2026-11-24 to 2026-11-28 are those of sales-week.csv, taken AS THEY ARE:
+#   the two files must say the same thing about that week.
+# The days with no line (week-ends) are days with no sale — the 2026-11-29 (Sunday)
+#   and the 2026-11-30 (Monday) carry none, as sales-week.csv shows.
+#
+# Typical question: "make me the sales curve for November" — or
+#   "compare October and November".
+# Expected answer: 20 orders, 75 540 € excl. tax over the month; best day the
+#   2026-11-28 (Mairie de Sernhac, 15 200 € excl. tax).
+# Per customer: Mairie de Sernhac 22 450 · Lavigne Company 20 000 (12 400 + 7 600,
+#   the figure of customers.csv) · Rhône Clinic 16 400 · Groupe Perrin 11 200 ·
+#   Atelier Fabre 5 490.

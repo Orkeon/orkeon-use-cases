@@ -1,0 +1,35 @@
+# gitleaks configuration for this repository
+#
+# Extends the bundled default ruleset and allowlists the reviewed false positives
+# BY VALUE — never by path.
+#
+# Why that matters, demonstrated rather than asserted: an allowlist entry that names a
+# PATH does not silence the finding that was triaged. It silences every future finding
+# in that file, including a real credential committed by accident years later.
+#
+# Adding an entry here is a triage decision, not a way to make CI green. If a new match
+# is a real credential, it gets rotated and purged from the history — it does not get
+# listed.
+
+title = "Orkeon use-cases gitleaks config"
+
+# Inherit gitleaks' default rules instead of redefining them.
+[extend]
+useDefault = true
+
+# ── No allowlist entry, yet ──────────────────────────────────────────────────
+#
+# This file deliberately carries none. A settings file the repository ships names the environment variable a key is read from — `ApiKeyEnvVar`,
+# `SecretEnvironmentVariable` — and holds no value at all. The captures are images, and
+# the sample data is invented.
+#
+# When the scan does report a match, the entry added below names the VALUE, read in its
+# source first, in the shape the default ruleset hands it over:
+#
+#   [[allowlists]]
+#   description = "Reviewed fake fixture and documentation values (listed individually, never by path)"
+#   regexes = ['''^"?<the value, anchored>"?$''']
+#
+# `[allowlists]` as a single table is not read: the entry must be an `[[allowlists]]`
+# array element. A `targetRules`-scoped entry is not applied to rules inherited from the
+# default set on gitleaks 8.28.0, so a rule that needs scoping needs it a different way.

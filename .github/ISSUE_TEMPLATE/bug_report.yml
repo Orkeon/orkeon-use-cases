@@ -1,0 +1,68 @@
+name: Bug report
+description: A crew, a script or a step of the guide does not behave as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. The more precise the report,
+        the faster the fix — the sections below mirror what we need to reproduce it.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where the problem is
+      options:
+        - A project (examples/) — its code, a crew, a tool, a mount
+        - A host or an application package (examples/…/host/, examples/…/*-app/)
+        - A script (scripts/)
+        - A guide (docs/guides/) — a step that does not work as written
+    validations:
+      required: true
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: The folder of the project, or `none` for the tooling.
+      placeholder: "e.g. examples/01-teams/01-teams-bot"
+    validations:
+      required: true
+  - type: input
+    id: orkeon-version
+    attributes:
+      label: Orkeon version
+      description: "`orkeon --version`. The guide is written against a released version; say which one you run."
+      placeholder: "e.g. 1.5.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and version, and the platform the project integrates: its client, its version, and whether the account is a trial or a paid one.
+      placeholder: "Windows 11 / Teams desktop / trial tenant"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, the chapter and step number if the guide is involved, and any file you changed. Trim to the minimum that still fails.
+      placeholder: |
+        1. `cd examples/<category>/<project> && ./run.sh`
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What the guide, the README or the script says should happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead — paste the exact error line, and the relevant log excerpt if you have one. **Redact every key, token, tenant id and bot id before pasting.**
+    validations:
+      required: true

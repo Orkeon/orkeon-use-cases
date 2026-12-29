@@ -1,0 +1,54 @@
+# Link and anchor gate — every RELATIVE link of every tracked Markdown file
+# resolves, and every `#anchor` it points at exists in its target.
+#
+# Why this is its own workflow and not a step of `ci.yml`: it is a required check
+# on its own (`link-check`), and one check per workflow keeps the ruleset's list
+# readable. It runs UNCONDITIONALLY — no `paths:` filter — because a required check
+# that a pull request can skip leaves that pull request waiting forever on a check
+# that will never report. It is cheap: it reads Markdown and touches no network.
+# Why it is not a step of `docs.yml`: docfx
+# resolves the links of the pages it *builds*, and `docfx.json` publishes `docs/`
+# and the root `*.md` only — the READMEs of
+# `examples/` are never built, and their links would rot unwatched.
+#
+# External URLs are NOT fetched. A `http://` or `https://` target is skipped: a
+# link check that reaches the network goes red when someone else's site is down,
+# and a pull request that only adds prose would depend on the whole internet. The
+# `docs/guides/teams/references.md` page gathers the addresses this repository
+# cites; checking that they still answer is a job of its own, not this one.
+#
+# The checker is `scripts/check-links.py`: the step calls it, and the script's
+# header states the same rules as the list below. It reads the Markdown files on
+# disk and skips the ones git ignores.
+#
+# What it covers, and what it does not:
+#   - inline links and images `[text](target)` / `![alt](target)`, and link
+#     definitions `[ref]: target`
+#   - a target given as `<...>`, and a title in double quotes after the target
+#   - `#fragment` against the target file's headings, slugged the way GitHub slugs
+#     them, plus explicit `<a name="...">` / `<a id="...">` anchors
+#   - fenced code blocks and HTML comments are skipped: an illustrative path inside
+#     a fence is not a link
+#   - NOT covered: a title in single quotes, reference-style `[text][ref]` whose
+#     definition is on another line (the definition itself is checked), and
+#     redirects — an external URL is never followed
+name: Link check
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+permissions:
+  contents: read
+concurrency:
+  group: link-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Every relative link and every anchor resolves
+        run: python3 -I scripts/check-links.py

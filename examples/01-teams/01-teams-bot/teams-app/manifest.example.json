@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.26/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.26",
+  "version": "1.0.0",
+  "id": "<bot id>",
+  "developer": {
+    "name": "<your name or company>",
+    "websiteUrl": "https://example.org",
+    "privacyUrl": "https://example.org",
+    "termsOfUseUrl": "https://example.org"
+  },
+  "name": { "short": "Orkeon Host", "full": "Orkeon Host" },
+  "description": { "short": "…", "full": "…" },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#16293B",
+  "supportsChannelFeatures": "tier1",
+  "bots": [
+    {
+      "botId": "<bot id>",
+      "scopes": ["personal", "team", "groupChat"],
+      "isNotificationOnly": false,
+      "supportsFiles": true,
+      "supportsCalling": false
+    }
+  ],
+  "validDomains": []
+}

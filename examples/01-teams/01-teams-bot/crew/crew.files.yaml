@@ -1,0 +1,6 @@
+# The folders this script crew opens to the people who talk to it through orkeon-host (Orkeon 1.5.0,
+# #485; the YAML `files:` block, declared beside `crew.ork.ts`). No run reads it; `orkeon-host` does.
+# /deliverables: the employee downloads the reply file. /inbox and /outbox are never declared here:
+# the host opens them itself for each conversation, and refuses a declaration that names them.
+files:
+  - { path: /deliverables, download: true, upload: false }

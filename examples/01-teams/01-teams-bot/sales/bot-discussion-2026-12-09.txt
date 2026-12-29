@@ -1,0 +1,63 @@
+I can't find the inbox folder you are talking about when you say you read it, under /inbox/sales-december-2026.csv
+
+Working on it with 'assistant-teams-v2'…
+
+Running 'assistant-teams-v2'…
+
+✔ Orkeon front desk assistant — step 1 done
+
+Yes, I did read it: /inbox/sales-december-2026.csv does exist — in Teams, that is the folder where the files dropped in the private conversation with the bot arrive. To see it and retrieve it, type /files in that private conversation, and you will see it in the list.
+
+and how do I get to the input folder in Teams?
+
+Working on it with 'assistant-teams-v2'…
+
+✔ Orkeon front desk assistant — step 1 done
+
+In Teams, what you drop off arrives in the /inbox folder, and the exchange of files happens only in the private conversation with the bot, never in a channel. To send me a file, attach it to a message; to list and retrieve your own, do /files then /get <path>.
+
+/files /get /inbox/sales-december-2026.csv
+
+Working on it with 'assistant-teams-v2'…
+
+Running 'assistant-teams-v2'…
+
+✔ Orkeon front desk assistant — step 1 done
+
+I have read the file you dropped in the conversation, /inbox/sales-december-2026.csv: December 2026 counts 22 orders for 87 150 € excl. tax in total.
+If you want the detail per customer, per sales rep or the best day of the month, or the comparison with November 2026 (/sales/sales-november-2026.csv), tell me and I will compute it.
+
+make me a summary of the last months' sales and show me the result
+
+Working on it with 'assistant-teams-v2'…
+
+✔ Orkeon front desk assistant — step 1 done
+
+Over the last three months: October 2026 = 80 650 € excl. tax (22 orders, /sales/sales-october-2026.csv), November 2026 = 75 540 € excl. tax (20 orders, /sales/sales-november-2026.csv) and December 2026 = 87 150 € excl. tax (22 orders, /inbox/sales-december-2026.csv), that is 11 610 € more in December than in November (+15.37 %).
+The summary is written in /deliverables/answer.md: it is ready at that place, and it is downloaded in the private conversation with the bot (/files then /get /deliverables/answer.md).
+Files: /outbox/answer.md (674 bytes). /get sends one.
+
+/files /get/deliverables/answer.md
+
+Working on it with 'assistant-teams-v2'…
+
+Running 'assistant-teams-v2'…
+
+✔ Orkeon front desk assistant — step 1 done
+
+Your summary is ready in /deliverables/answer.md: December 2026 = 87 150 € excl. tax (22 orders, /inbox/sales-december-2026.csv), against 75 540 € excl. tax in November 2026 (/sales/sales-november-2026.csv) and 80 650 € excl. tax in October 2026 (/sales/sales-october-2026.csv), that is 11 610 € more in December than in November (+15.37 %).
+I cannot send it to you here: the file is downloaded in the private conversation with the bot, with /files then /get /deliverables/answer.md.
+
+show me that report in a table
+
+Working on it with 'assistant-teams-v2'…
+
+✔ Orkeon front desk assistant — step 1 done
+
+Here is the report, in a table:
+Month	Amount excl. tax	Orders	Source file
+October 2026	80 650 €	22	/sales/sales-october-2026.csv
+November 2026	75 540 €	20	/sales/sales-november-2026.csv
+December 2026	87 150 €	22	/inbox/sales-december-2026.csv (dropped-off file)
+December 2026 exceeds November 2026 by 11 610 € excl. tax, that is 15.37 % more. The report is written under /deliverables/answer.md: to retrieve it, download it in the private conversation with the bot (/files then /get /deliverables/answer.md).
+Files: /outbox/answer.md (674 bytes). /get sends one.

@@ -1,0 +1,44 @@
+name: Feature request
+description: Propose an improvement to a crew, a script, or the guide
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that this repository makes hard or impossible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to happen? A crew fragment, a command, a chapter sketch — all welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What you tried instead, and why it was not enough.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A project (code, crew, tools, mounts)
+        - A host or a platform integration
+        - A script (scripts/)
+        - A guide (docs/guides/)
+        - The repository's own tooling (CI, templates, checks)
+        - Other
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        A request that changes what a **crew** does is a change to a use case, and
+        the shape it takes is described in `CONTRIBUTING.md`. A request about
+        **Orkeon itself** — the runtime, the CLI, the agent and orchestration
+        concepts — belongs on the product repository instead:
+        <https://github.com/Orkeon/orkeon>.

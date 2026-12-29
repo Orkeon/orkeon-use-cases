@@ -1,0 +1,23 @@
+# How the intake channels are presented.
+#
+# `blank_issues_enabled: true` on purpose: the three forms cover a bug, a feature
+# and a use case, and a fourth kind of report — a question about the guide, a
+# correction to a count, something that fits none of them — is welcome as a blank
+# issue rather than squeezed into a form that does not describe it.
+#
+# The two links below that point at this repository's own files use its full
+# address, `https://github.com/Orkeon/orkeon-use-cases` — the name is settled, and
+# the two files they lead to, `CONTRIBUTING.md` and the Security tab, are both
+# part of the tree. The first link points at the product repository instead, which
+# is a different repository and answers a different kind of question.
+blank_issues_enabled: true
+contact_links:
+  - name: Question / discussion
+    url: https://github.com/Orkeon/orkeon/discussions
+    about: Ask questions, share what you built, discuss ideas before they become issues.
+  - name: Proposing a new project?
+    url: https://github.com/Orkeon/orkeon-use-cases/blob/main/CONTRIBUTING.md
+    about: Read what an example and a use case must each carry before opening an issue.
+  - name: Security vulnerability
+    url: https://github.com/Orkeon/orkeon-use-cases/security/advisories/new
+    about: Please do NOT open a public issue for security reports — report it privately, through the Security tab.

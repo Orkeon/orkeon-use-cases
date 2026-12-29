@@ -1,0 +1,155 @@
+# Continuous integration — the checks that must pass on every push to `main` and
+# every pull request into `main`.
+#
+# This job compiles nothing: a project under `examples/` may carry a manifest and be
+# built by its reader, and nothing here builds it. What the checks read is Markdown, Python, TypeScript and shell:
+#
+#   - Python syntax, over every tracked `*.py`
+#   - every generator's `--check` — the single-document guide, the two indexes, the
+#     third-party notices and the register's totals are in step with what builds them
+#   - `scripts/check-doc-claims.py` — the numbers a rule can recompute match the tree
+#   - `scripts/check-coverage.py` — every project, guide and decision record
+#     is listed in the indexes a reader opens
+#   - `scripts/check-english.py` — no French word is left in a text file
+#   - `scripts/check-manifest.py` — every Teams manifest, shipped or quoted by a guide,
+#     conforms to the schema it names
+#   - shell syntax, over every tracked `*.sh`
+#
+# NOT run here, and why:
+#   - no `dotnet build`, no NuGet restore, no Sonar, no CodeQL: there is nothing
+#     to compile and no compiled language to analyse.
+#   - no TypeScript type-check. `examples/01-teams/01-teams-bot/` carries a
+#     `tsconfig.json` and `typings/orkeon.d.ts`, but no `package.json` and no
+#     lockfile: the crew is loaded by the Orkeon CLI, which brings its own
+#     compiler. Installing a `tsc` here would pin a toolchain this repository does
+#     not declare. Add the step the day a lockfile lands.
+#   - no `*.cmd` syntax check: `run.cmd` is read by `cmd.exe`, which this runner
+#     does not have. The shell it starts is covered by `bash -n` where it exists.
+#
+# Three sibling checks are deliberately their own workflows, one check per
+# workflow so the `main` ruleset's required list stays readable:
+#   - the executable bit    -> `file-modes.yml`   (check `exec-bit`)
+#   - the secret scan       -> `secret-scan.yml`  (check `gitleaks`)
+#   - every Markdown link   -> `link-check.yml`   (check `link-check`)
+#
+# `build-test` is the required check this file produces. Renaming the job id
+# breaks the ruleset — keep it.
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Compiled in memory: no `__pycache__` is written into the working tree,
+      # so a red step leaves the checkout exactly as it was.
+      - name: Python syntax
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import sys
+
+          files = subprocess.run(
+              ["git", "ls-files", "-z", "*.py"], check=True, capture_output=True
+          ).stdout.decode().split("\0")
+          files = [name for name in files if name]
+
+          problems = []
+          for name in files:
+              with open(name, "rb") as handle:
+                  source = handle.read()
+              try:
+                  compile(source, name, "exec")
+              except SyntaxError as exc:
+                  problems.append(f"{name}:{exc.lineno}: {exc.msg}")
+
+          if problems:
+              print("::error::Python syntax errors:")
+              for line in problems:
+                  print("  -", line)
+              sys.exit(1)
+          print(f"Python syntax OK: {len(files)} tracked .py file(s).")
+          PY
+
+      # Every generated file and the thing that builds it are one artefact in two
+      # forms. `--check` writes nothing and exits non-zero the moment they disagree —
+      # a chapter renamed, a use case added, a capture dropped without the derived file
+      # following is a red build, not a silent divergence. The generators are the
+      # `scripts/build-*` and `scripts/generate-*` files, so a generator added there is
+      # gated the day it lands.
+      #
+      # `-I` is what the scripts' own docstrings ask for: it keeps the interpreter
+      # from importing a module sitting in the working directory.
+      - name: Every generated file is in step with what builds it
+        run: |
+          set -euo pipefail
+          for path in scripts/build-* scripts/generate-*; do
+            case "$path" in
+              *.py) python3 -I "$path" --check ;;
+              *.sh) bash "$path" --check ;;
+            esac
+          done
+
+      # A count stated in a README or a guide is a claim. The checker recomputes what
+      # it can from the tree and prints what no rule settles; a number the tree does
+      # not bear out is a red build.
+      - name: The numbers a rule can recompute match the tree
+        run: python3 -I scripts/check-doc-claims.py --quiet
+
+      # The indexes a reader opens are kept by hand: the use-case table of the README, the map
+      # of `docs/`, its navigation. A use case, a guide or a decision record that none of them
+      # lists is a page nobody finds.
+      - name: Everything on disk is listed where a reader looks for it
+        run: python3 -I scripts/check-coverage.py
+
+      - name: Everything is written in English
+        run: python3 -I scripts/check-english.py
+
+      # The Teams application manifests, shipped and quoted, against the schema each
+      # claims to follow. The script takes the files, then the schema, and exits non-zero on a key the schema refuses, a required key
+      # missing, or a value outside its pattern.
+      #
+      # The schema URL is not typed here: it is read from the `$schema` of each
+      # file, so a schema bump edits the manifest and this step follows.
+      #
+      # The schema is downloaded, never committed: it is Microsoft's, it is versioned
+      # by URL, and a copy here would be a second source of truth.
+      - name: The example manifests conform
+        run: |
+          set -euo pipefail
+          schema="$RUNNER_TEMP/teams-manifest.schema.json"
+          while IFS= read -r file; do
+            url=$(grep -oE 'https://developer\.microsoft\.com/[^"]*/MicrosoftTeams\.schema\.json' "$file" | head -1)
+            echo "$file: $url"
+            curl -fsSL --retry 3 --max-time 60 -o "$schema" "$url"
+            python3 -I scripts/check-manifest.py "$file" "$schema"
+          done < <(git ls-files 'examples/*/teams-app/manifest.example.json';
+                   git grep -l '"manifestVersion"' -- 'docs/guides/*.md' ':!*/guide.md')
+
+      # `bash -n` parses without running: a script is never executed by this job.
+      - name: Shell syntax
+        run: |
+          set -uo pipefail
+          rc=0
+          while IFS= read -r script; do
+            [ -z "$script" ] && continue
+            if ! bash -n "$script"; then
+              echo "::error file=$script::bash -n refuses this script"
+              rc=1
+            fi
+          done < <(git ls-files '*.sh')
+          if [ "$rc" -eq 0 ]; then
+            echo "Shell syntax OK: every tracked *.sh parses."
+          fi
+          exit "$rc"

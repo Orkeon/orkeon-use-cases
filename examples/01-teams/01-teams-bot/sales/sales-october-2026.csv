@@ -1,0 +1,33 @@
+date,customer,amount_excl_tax,vat,status,sales_rep
+2026-10-01,Rhône Clinic,4800,20%,paid,U-002
+2026-10-02,Mairie de Sernhac,3100,20%,paid,U-005
+2026-10-05,Lavigne Company,6400,20%,paid,U-002
+2026-10-06,Groupe Perrin,2300,20%,paid,U-002
+2026-10-07,Atelier Fabre,1650,20%,paid,U-005
+2026-10-08,Rhône Clinic,3900,20%,paid,U-002
+2026-10-09,Mairie de Sernhac,2400,20%,paid,U-005
+2026-10-12,Lavigne Company,5200,20%,paid,U-002
+2026-10-13,Groupe Perrin,2900,20%,paid,U-002
+2026-10-14,Rhône Clinic,4400,20%,paid,U-002
+2026-10-15,Atelier Fabre,2100,20%,paid,U-005
+2026-10-16,Mairie de Sernhac,3600,20%,paid,U-005
+2026-10-19,Lavigne Company,7100,20%,paid,U-002
+2026-10-20,Groupe Perrin,3800,20%,paid,U-002
+2026-10-21,Rhône Clinic,5300,20%,paid,U-002
+2026-10-22,Atelier Fabre,1900,20%,paid,U-005
+2026-10-23,Mairie de Sernhac,4200,20%,paid,U-005
+2026-10-26,Lavigne Company,4900,20%,paid,U-002
+2026-10-27,Rhône Clinic,2600,20%,paid,U-002
+2026-10-28,Groupe Perrin,2400,20%,paid,U-002
+2026-10-29,Atelier Fabre,2200,20%,pending,U-005
+2026-10-30,Mairie de Sernhac,3500,20%,pending,U-005
+
+# Sales of the month of OCTOBER 2026, day by day — this is the curve file.
+# The days with no line (week-ends) are days with no sale.
+#
+# Typical question: "make me the sales curve for October" — or
+#   "which day sold the most in October?"
+# Expected answer: 22 orders, 80 650 € excl. tax over the month; best day the
+#   2026-10-19 (Lavigne Company, 7 100 € excl. tax).
+# Per customer: Lavigne 23 600 · Rhône Clinic 21 000 · Mairie de Sernhac
+#   16 800 · Groupe Perrin 11 400 · Atelier Fabre 7 850.
