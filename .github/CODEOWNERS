@@ -2,14 +2,9 @@
 # maintainers team yet. When one exists, replace the handle with the team and
 # nothing else here changes.
 #
-# The handle is the one the model repository (github.com/Orkeon/orkeon) routes to,
-# carried over because this repository belongs to the same organisation and has the
-# same single maintainer — the address its CODE_OF_CONDUCT.md names for enforcement
-# is the same account's mailbox. Carried over, not established: confirm the handle
-# before the first push.
-#
-# Nothing requires a code-owner review yet. The `main` ruleset requires status
-# checks only — the list is written down for humans in `.github/pre-pr-checks.md`.
+# Nothing requires a code-owner review: a single maintainer cannot approve their own
+# pull request. The `main` ruleset requires a pull request and the status checks that
+# `.github/pre-pr-checks.md` lists.
 # This file is routing, not enforcement.
 * @arion-orkeon
 # What decides whether a change passes: kept on these lines when `*` moves to a team.
